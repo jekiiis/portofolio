@@ -595,16 +595,16 @@ body.nav-open .site-header {
   color: var(--accent);
 }
 
-/* Profile card — a typographic stand-in for a profile photo. */
+/* Profile card — portrait card with the profile photo. */
 .profile-card {
   position: relative;
-  display: none;
+  display: flex;
   width: 100%;
-  max-width: 380px;
-  min-height: 478px;
+  max-width: 320px;
+  min-height: 0;
   flex-direction: column;
-  justify-self: end;
-  padding: 24px;
+  justify-self: start;
+  padding: 12px;
   border: 1px solid var(--border);
   border-radius: 20px;
   background: linear-gradient(155deg, rgba(255, 255, 255, 0.035), transparent 45%), var(--surface);
@@ -647,37 +647,46 @@ body.nav-open .site-header {
   justify-content: space-between;
 }
 
-.profile-mark {
+.profile-photo {
   position: relative;
-  display: grid;
-  width: 154px;
-  height: 154px;
-  place-items: center;
-  align-self: center;
-  margin: 38px 0 30px;
+  margin: 0;
+  aspect-ratio: 4 / 5;
   border: 1px solid var(--border-strong);
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(139, 149, 255, 0.13), transparent 68%);
+  border-radius: 14px;
+  background: var(--surface-hover);
+  overflow: hidden;
 }
 
-.profile-mark::before {
+.profile-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  filter: saturate(0.94) contrast(1.02);
+}
+
+.profile-photo::after {
   position: absolute;
-  inset: 12px;
-  border: 1px dashed rgba(255, 255, 255, 0.09);
+  inset: 0;
   border-radius: inherit;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06), inset 0 -70px 90px -60px rgba(0, 0, 0, 0.5);
   content: "";
+  pointer-events: none;
 }
 
-.profile-initials {
-  color: var(--text);
-  font-family: var(--font-display);
-  font-size: 54px;
-  font-weight: 600;
-  letter-spacing: -0.08em;
+/* On smaller screens the card is a framed portrait, so the captions and
+   metadata stay hidden exactly as they were before the photo was added. */
+.profile-card-top,
+.profile-role,
+.profile-meta,
+.profile-footer {
+  display: none;
 }
 
 .profile-dot {
   position: absolute;
+  z-index: 2;
   top: 22px;
   right: 22px;
   width: 7px;
@@ -1941,7 +1950,24 @@ body.nav-open .site-header {
   }
 
   .profile-card {
+    max-width: 380px;
+    min-height: 478px;
+    justify-self: end;
+    padding: 24px;
+  }
+
+  .profile-card-top,
+  .profile-footer {
     display: flex;
+  }
+
+  .profile-role,
+  .profile-meta {
+    display: block;
+  }
+
+  .profile-photo {
+    margin: 26px 0;
   }
 
   .contact-panel {

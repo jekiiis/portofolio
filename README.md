@@ -38,7 +38,7 @@ website-pribadi/
 ├── assets/
 │   ├── cv.pdf          # Downloaded by the "Download CV" button
 │   ├── favicon.svg     # Site icon
-│   └── images/         # Optional future images (currently empty)
+│   └── images/         # profile.jpg (hero portrait) and other images
 └── README.md
 ```
 
